@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+    <meta name="description" content="CEP - Customer Engagement Platform">
+    <title>CEP - Customer Engagement Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Mobile Header -->
+    <header class="mobile-header">
+        <button class="hamburger-btn" id="hamburgerBtn" aria-label="Toggle menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+        <div class="mobile-header-logo">
+            <div class="logo-badge">CEP</div>
+            <span class="mobile-header-title">Customer 360</span>
+        </div>
+    </header>
+
+    <!-- Sidebar Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo-section">
+                <div class="logo-badge">CEP</div>
+                <div class="logo-text">
+                    <div class="logo-title">CEP</div>
+                    <div class="logo-subtitle">Customer Engagement Platform</div>
+                </div>
+            </div>
+        </div>
+
+        <nav class="sidebar-nav">
+            <div class="nav-section-label">MODULES</div>
+            
+            <a href="#customer360" class="nav-item active" data-page="customer360">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <span class="nav-text">Customer 360</span>
+            </a>
+
+            <div class="nav-item has-submenu" id="rulesNav">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+                <span class="nav-text">Rules</span>
+                <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+
+            <div class="nav-submenu" id="rulesSubmenu">
+                <a href="#audience" class="nav-item sub-item" data-page="audience">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="nav-text">Audience</span>
+                </a>
+                <a href="#manual-push" class="nav-item sub-item" data-page="manual-push">
+                    <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                    <span class="nav-text">Manual Push</span>
+                </a>
+            </div>
+
+            <a href="#template-library" class="nav-item" data-page="template-library">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                </svg>
+                <span class="nav-text">Template Library</span>
+            </a>
+
+            <div class="nav-item has-submenu" id="campaignsNav">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                    <line x1="4" y1="22" x2="4" y2="15"></line>
+                </svg>
+                <span class="nav-text">Campaigns</span>
+                <svg class="nav-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </div>
+
+            <a href="#performance" class="nav-item" data-page="performance">
+                <svg class="nav-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10"></line>
+                    <line x1="12" y1="20" x2="12" y2="4"></line>
+                    <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+                <span class="nav-text">Performance</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Customer 360 Page -->
+        <div id="page-customer360" class="page active">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Customer 360</h1>
+                    <p class="page-description">Overview of customer engagement metrics</p>
+                </div>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon-container">
+                            <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-growth positive">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>12.5%</span>
+                        </div>
+                    </div>
+                    <div class="metric-number">125,847</div>
+                    <div class="metric-label">Total Customers</div>
+                    <div class="metric-description">All registered customers</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon-container">
+                            <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                <circle cx="9" cy="7" r="4"></circle>
+                            </svg>
+                        </div>
+                        <div class="metric-growth positive">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>8.2%</span>
+                        </div>
+                    </div>
+                    <div class="metric-number">98,234</div>
+                    <div class="metric-label">Total LINE Followers</div>
+                    <div class="metric-description">Active LINE followers</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon-container">
+                            <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-growth positive">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>15.3%</span>
+                        </div>
+                    </div>
+                    <div class="metric-number">67,891</div>
+                    <div class="metric-label">LINE Linked Customers</div>
+                    <div class="metric-description">Customers with LINE linked</div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-header">
+                        <div class="metric-icon-container">
+                            <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <line x1="12" y1="1" x2="12" y2="23"></line>
+                                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                            </svg>
+                        </div>
+                        <div class="metric-growth positive">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="18 15 12 9 6 15"></polyline>
+                            </svg>
+                            <span>2.4%</span>
+                        </div>
+                    </div>
+                    <div class="metric-number">69.1%</div>
+                    <div class="metric-label">Link Rate</div>
+                    <div class="metric-description">Followers / Linked ratio</div>
+                </div>
+            </div>
+
+            <div class="large-metric-card">
+                <div class="large-metric-content">
+                    <div class="metric-icon-container">
+                        <svg class="metric-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                            <line x1="19" y1="8" x2="19" y2="14"></line>
+                            <line x1="22" y1="11" x2="16" y2="11"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="large-metric-number">2,847</div>
+                        <div class="large-metric-label">New Linked Customers</div>
+                        <div class="large-metric-description">Within selected range</div>
+                    </div>
+                </div>
+                <div class="date-filters">
+                    <button class="filter-btn">Today</button>
+                    <button class="filter-btn active">Last 7 Days</button>
+                    <button class="filter-btn">Last 30 Days</button>
+                    <button class="filter-btn filter-btn-icon">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                        <span>Custom</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Audience Page -->
+        <div id="page-audience" class="page">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title">Rule Management</h1>
+                    <p class="page-description">Create and manage audience segments and manual push rules</p>
+                </div>
+                <button class="btn-primary" id="createAudienceBtn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="12" y1="5" x2="12" y2="19"></line>
+                        <line x1="5" y1="12" x2="19" y2="12"></line>
+                    </svg>
+                    <span>Create New Audience</span>
+                </button>
+            </div>
+
+            <div class="tabs-container">
+                <div class="tabs">
+                    <button class="tab active">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="9" cy="7" r="4"></circle>
+                        </svg>
+                        <span>Audience</span>
+                    </button>
+                    <button class="tab">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                        <span>Manual Push</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="table-container">
+                <table class="data-table desktop-only">
+                    <thead>
+                        <tr>
+                            <th>Rule Name</th>
+                            <th>Rule Type</th>
+                            <th>Created Date</th>
+                            <th>Created By</th>
+                            <th>Last Modified</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>High Value Customers</td>
+                            <td>
+                                <span class="badge">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                    Audience
+                                </span>
+                            </td>
+                            <td>2024-01-15</td>
+                            <td>John Doe</td>
+                            <td>2024-01-20</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        View
+                                    </button>
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                        Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>New LINE Followers</td>
+                            <td>
+                                <span class="badge">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                    Audience
+                                </span>
+                            </td>
+                            <td>2024-01-10</td>
+                            <td>Jane Smith</td>
+                            <td>2024-01-18</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        View
+                                    </button>
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                        Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>Inactive Users</td>
+                            <td>
+                                <span class="badge">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                                        <circle cx="9" cy="7" r="4"></circle>
+                                    </svg>
+                                    Audience
+                                </span>
+                            </td>
+                            <td>2024-01-05</td>
+                            <td>Mike Johnson</td>
+                            <td>2024-01-15</td>
+                            <td>
+                                <div class="table-actions">
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                            <circle cx="12" cy="12" r="3"></circle>
+                                        </svg>
+                                        View
+                                    </button>
+                                    <button class="btn-text">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                            <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                            <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                        </svg>
+                                        Edit
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Mobile Card View -->
+                <div class="card-view mobile-only">
+                    <div class="table-card">
+                        <div class="table-card-row">
+                            <span class="table-card-label">Rule Name</span>
+                            <span class="table-card-value">High Value Customers</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Type</span>
+                            <span class="table-card-value">
+                                <span class="badge badge-sm">Audience</span>
+                            </span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Created</span>
+                            <span class="table-card-value">2024-01-15</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">By</span>
+                            <span class="table-card-value">John Doe</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Modified</span>
+                            <span class="table-card-value">2024-01-20</span>
+                        </div>
+                        <div class="table-card-actions">
+                            <button class="btn-secondary btn-sm">View</button>
+                            <button class="btn-secondary btn-sm">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-card-row">
+                            <span class="table-card-label">Rule Name</span>
+                            <span class="table-card-value">New LINE Followers</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Type</span>
+                            <span class="table-card-value">
+                                <span class="badge badge-sm">Audience</span>
+                            </span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Created</span>
+                            <span class="table-card-value">2024-01-10</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">By</span>
+                            <span class="table-card-value">Jane Smith</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Modified</span>
+                            <span class="table-card-value">2024-01-18</span>
+                        </div>
+                        <div class="table-card-actions">
+                            <button class="btn-secondary btn-sm">View</button>
+                            <button class="btn-secondary btn-sm">Edit</button>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <div class="table-card-row">
+                            <span class="table-card-label">Rule Name</span>
+                            <span class="table-card-value">Inactive Users</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Type</span>
+                            <span class="table-card-value">
+                                <span class="badge badge-sm">Audience</span>
+                            </span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Created</span>
+                            <span class="table-card-value">2024-01-05</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">By</span>
+                            <span class="table-card-value">Mike Johnson</span>
+                        </div>
+                        <div class="table-card-row">
+                            <span class="table-card-label">Modified</span>
+                            <span class="table-card-value">2024-01-15</span>
+                        </div>
+                        <div class="table-card-actions">
+                            <button class="btn-secondary btn-sm">View</button>
+                            <button class="btn-secondary btn-sm">Edit</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Modal -->
+    <div class="modal" id="createAudienceModal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <h2 class="modal-title">Create New Audience</h2>
+                <button class="modal-close" id="closeModalBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-section">
+                    <h3 class="form-section-title">Audience Information</h3>
+                    
+                    <div class="form-group">
+                        <label for="audienceName">Audience Name <span class="required">*</span></label>
+                        <input type="text" id="audienceName" class="form-input" placeholder="Enter audience name">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Audience Type</label>
+                        <div class="toggle-buttons">
+                            <button class="toggle-btn active">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="20 6 9 17 4 12"></polyline>
+                                </svg>
+                                Segment
+                            </button>
+                            <button class="toggle-btn">Individual</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Segmentation Builder</h3>
+                    <div class="segmentation-builder">
+                        <div class="condition-row">
+                            <div class="if-label">IF</div>
+                            <select class="form-select">
+                                <option>Customer Segment</option>
+                                <option>Purchase History</option>
+                                <option>Engagement Level</option>
+                            </select>
+                            <select class="form-select">
+                                <option>EQUAL</option>
+                                <option>NOT EQUAL</option>
+                                <option>CONTAINS</option>
+                            </select>
+                        </div>
+
+                        <div class="pills-section">
+                            <div class="pills-label">Customer Segment</div>
+                            <div class="pills-container">
+                                <button class="pill">Juristic</button>
+                                <button class="pill">Individual</button>
+                                <button class="pill active">Premium</button>
+                                <button class="pill">Standard</button>
+                            </div>
+                        </div>
+
+                        <div class="condition-actions">
+                            <button class="btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add AND
+                            </button>
+                            <button class="btn-outline">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                                </svg>
+                                Add OR
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+                <button class="btn-primary">Save Audience</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
